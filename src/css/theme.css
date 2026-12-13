@@ -439,3 +439,24 @@ body:not(.page-home) .form-status {
   font-family: var(--home-font);
   font-weight: 600;
 }
+
+/* Storm series card (blog) */
+.series-card { margin-top: 14px; padding: 28px; border: 1px solid var(--home-line); border-radius: 20px; background: color-mix(in srgb, var(--home-ink) 3%, transparent); }
+.series-top { display: flex; gap: 24px; align-items: center; }
+.series-icon { flex: none; text-decoration: none !important; border: 0 !important; }
+.series-icon img { width: 112px; height: 112px; border-radius: 26px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.series-eyebrow { margin: 0 0 6px !important; font-size: 12px !important; letter-spacing: .08em; text-transform: uppercase; color: var(--home-muted) !important; }
+.series-blurb { margin: 0 0 14px !important; font-size: 17px !important; line-height: 1.5; color: var(--home-ink); }
+body:not(.page-home) .post a.series-cta { display: inline-block; padding: 8px 16px; border: 1px solid var(--home-line); border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--home-ink); }
+body:not(.page-home) .post a.series-cta:hover { border-color: var(--home-accent); color: var(--home-accent); }
+.series-parts { list-style: none; margin: 24px 0 0 !important; padding: 20px 0 0 !important; border-top: 1px solid var(--home-line); columns: 2; column-gap: 32px; }
+.series-parts li { break-inside: avoid; margin: 0 0 8px; padding: 0; }
+body:not(.page-home) .post .series-parts a { text-decoration: none; color: var(--home-ink); font-size: 15px; }
+body:not(.page-home) .post .series-parts a:hover { color: var(--home-accent); }
+.series-parts .n { display: inline-block; width: 28px; font-variant-numeric: tabular-nums; color: var(--home-muted); font-size: 13px; }
+@media (max-width: 640px) {
+  .series-card { padding: 20px; }
+  .series-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .series-icon img { width: 88px; height: 88px; border-radius: 20px; }
+  .series-parts { columns: 1; }
+}
