@@ -1,0 +1,58 @@
+/* Palette option 2: Cool off-white. Neutral light mode, neutral dark mode.
+   Overrides the warm (beige) tokens from theme.css and the old tinted
+   section bands from styles.css. Accent teal unchanged. */
+body {
+  --home-paper: #f6f7f8;
+  --home-ink: #16181a;
+  --home-muted: #5b6168;
+  --home-line: #e2e5e8;
+  --home-accent: #0e5c56;
+  --text: var(--home-ink);
+  /* Old section bands: one paper, with a barely-there neutral tint
+     where the page used colour to separate sections. */
+  --off: var(--home-paper);
+  --grey: #eef0f2;
+  --teal: #eef0f2;
+  --beige: #eef0f2;
+  --pink: #eef0f2;
+  --peach: #eef0f2;
+  --muted: var(--home-muted);
+  --tile: #ffffff;
+}
+body ::selection { background: #d3e7e3; }
+
+@media (prefers-color-scheme: dark) {
+  /* Neutral dark (the old dark was warm-tinted: #131311 / #f3f0e8 / #2c2b27). */
+  body {
+    --home-paper: #111111;
+    --home-ink: #ededed;
+    --home-muted: #a8a8a8;
+    --home-line: #2a2a2a;
+    --home-accent: #8ecfb8;
+    --tile: #f2f2f2;
+  }
+  body:not(.page-home) {
+    --off: #111111;
+    --grey: #161616;
+    --teal: #161616;
+    --beige: #161616;
+    --pink: #161616;
+    --peach: #161616;
+  }
+  body.page-home .home-edu-logo,
+  body.page-home .home-cox,
+  body.page-home .home-logos img,
+  body.page-home .home-tools img,
+  body.page-home .home-streams a,
+  body:not(.page-home) .logo-row img,
+  body:not(.page-home) .tool-row img,
+  body:not(.page-home) .edu-logo,
+  body:not(.page-home) .cox-logo,
+  body:not(.page-home) .medium-mark,
+  body:not(.page-home) .stream-row a,
+  body:not(.page-home) .mini-row a { background: var(--tile); }
+}
+
+/* Lightbox chrome: neutral */
+.lightbox button { color: #ededed; }
+.lightbox .lb-count { color: rgba(237,237,237,.7); }
