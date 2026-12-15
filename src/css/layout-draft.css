@@ -1,0 +1,71 @@
+/* Layout draft A: quiet single column.
+   One measure for reading (680px) inside one frame for media (1080px),
+   every page on the same paper, a slim translucent sticky bar, and
+   generous, regular section spacing with hairline dividers. */
+
+html body { --measure: 680px; --frame: 1080px; --gutter: clamp(20px, 4vw, 40px); --rhythm: clamp(64px, 8vw, 104px); }
+
+/* Slim sticky bar */
+html body .site-header { background: color-mix(in srgb, var(--home-paper) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+html body .header-inner { min-height: 56px; max-width: var(--frame); padding: 8px var(--gutter); gap: 32px; }
+html body .logo { font-size: 17px; letter-spacing: -0.02em; }
+html body .nav { gap: 26px; }
+html body .nav a { font-size: 14px; letter-spacing: 0; font-weight: 500; color: var(--home-muted); position: relative; padding: 6px 0; text-decoration: none; }
+html body .nav a:hover { color: var(--home-ink); }
+html body .nav a[aria-current="page"] { color: var(--home-ink); }
+html body .nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: var(--home-accent); }
+html body .header-social { gap: 12px; opacity: .75; }
+html body .header-social img { width: 18px; height: 18px; }
+html body main [id] { scroll-margin-top: 72px; }
+
+/* Framed, not full-bleed, imagery */
+html body .home-banner, html body .home-break img, html body .hero-media, html body .divider-media, html body img.divider, html body .hero-video video {
+  width: min(var(--frame), calc(100% - 2 * var(--gutter))); margin: 0 auto; border-radius: 16px;
+  height: clamp(200px, 28vw, 340px); aspect-ratio: auto; object-fit: cover;
+}
+html body .home-banner, html body .hero-media { margin-top: 28px; }
+html body .home-break { padding-top: var(--rhythm); }
+html body img.divider, html body .hero-video { display: block; margin-top: var(--rhythm); }
+html body .hero-video { background: transparent; height: auto; }
+html body .hero-video video { display: block; }
+html body .desk-shots { max-width: 880px; }
+html body .desk-shots img { box-shadow: 0 0 0 1px var(--home-line); }
+
+/* Homepage: one frame, one rhythm */
+html body .home-wrap { width: min(var(--frame), calc(100% - 2 * var(--gutter))); }
+html body .home-hero { padding: clamp(48px, 6vw, 80px) 0 0; }
+html body.page-home h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.04em; max-width: 12em; }
+html body .home-columns { max-width: 880px; gap: 16px 56px; margin-top: 32px; }
+html body .home-section { padding: var(--rhythm) 0 0; }
+html body .home-section > .home-wrap { border-top: 1px solid var(--home-line); padding-top: 40px; }
+html body .home-break + .home-section > .home-wrap { border-top: 0; padding-top: 0; }
+html body .home-section p:not(.home-caption):not(.home-tagline), html body .home-sub { max-width: var(--measure); }
+html body .home-products { gap: 36px 24px; }
+html body .home-products img { box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+html body .home-essay, html body .home-album { grid-template-columns: 240px 1fr; gap: 40px; padding: 36px 0; }
+html body .home-essay img { border-radius: 12px; }
+html body .site-footer { margin-top: var(--rhythm); }
+
+/* Inner pages: same paper everywhere, sections divided by hairlines */
+html body:not(.page-home) .band { background: transparent; padding: var(--rhythm) var(--gutter) 0; }
+html body:not(.page-home) .band + .band > .wrap, html body:not(.page-home) .band ~ .band > .wrap:first-child { border-top: 1px solid var(--home-line); padding-top: 40px; }
+html body:not(.page-home) .wrap { max-width: var(--frame); }
+html body:not(.page-home) .prose > p, html body:not(.page-home) .prose > .timeline, html body:not(.page-home) .prose > ul:not(.home-products):not(.series-parts), html body:not(.page-home) .storm-intro, html body:not(.page-home) .storm-series-block > p { max-width: var(--measure); }
+
+/* Product heads: rounded-square icons, never circles */
+html body .product-head { gap: 22px; margin-bottom: 18px; }
+html body .product-head img { width: 76px; height: 76px; border-radius: 22%; object-fit: cover; box-shadow: 0 8px 22px -10px rgba(0,0,0,.45); }
+html body .product .tagline { color: var(--home-muted); }
+
+/* Every screenshot set becomes a tidy horizontal row */
+html body .shots { flex-wrap: nowrap; overflow-x: auto; gap: 16px; padding: 4px 2px 16px; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--home-line) transparent; }
+html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { flex: none; width: auto; height: clamp(320px, 36vw, 440px); border-radius: 18px; scroll-snap-align: start; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in srgb, var(--home-ink) 8%, transparent); }
+html body .desk-shots img, html body .instructor-grid img { border-radius: 12px; }
+html body .back { margin-top: 32px; }
+
+@media (max-width: 860px) {
+  html body .header-inner { min-height: 56px; }
+  html body .home-columns { grid-template-columns: 1fr; }
+  html body .home-essay, html body .home-album { grid-template-columns: 1fr; gap: 20px; }
+  html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { width: auto; max-width: none; height: 360px; }
+}
