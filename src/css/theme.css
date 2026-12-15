@@ -460,3 +460,78 @@ body:not(.page-home) .post .series-parts a:hover { color: var(--home-accent); }
   .series-icon img { width: 88px; height: 88px; border-radius: 20px; }
   .series-parts { columns: 1; }
 }
+
+/* Storm Radar section (Work): uncropped app icon, screenshot gallery,
+   numbered series list. Gallery starts on the text column and bleeds
+   to the right edge as it scrolls. */
+.storm { --col: min(var(--wrap), calc(100vw - 48px)); }
+.storm .storm-head { display: flex; align-items: center; gap: 28px; margin-bottom: 28px; }
+.storm .app-icon { flex: none; line-height: 0; text-decoration: none; border-radius: 18%; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 12px 32px -8px rgba(14,30,60,.45); }
+.storm .app-icon img { width: 120px; height: 120px; border-radius: 18%; display: block; }
+.storm .storm-title h2 { margin: 0; }
+.storm .storm-title .tagline { margin: 6px 0 0; color: var(--home-muted); }
+.storm .storm-intro { max-width: 680px; }
+.storm .store-badge { margin: 22px 0 0; line-height: 0; }
+.storm .store-badge img { height: 48px; width: auto; }
+
+.gallery { position: relative; margin: 44px 0 8px; width: 100vw; margin-left: calc(50% - 50vw); }
+.gallery-track {
+  --pad: max(24px, calc((100vw - var(--wrap)) / 2));
+  list-style: none; margin: 0; padding: 4px var(--pad) 20px;
+  display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+  scrollbar-width: thin; scrollbar-color: var(--home-line) transparent;
+}
+.gallery-track:focus-visible { outline-offset: -2px; }
+.gallery-track li { flex: none; scroll-snap-align: start; margin: 0; padding: 0; }
+.gallery-shot { display: block; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 22px; line-height: 0; }
+.gallery-shot img {
+  height: clamp(380px, 52vw, 520px); width: auto; aspect-ratio: 420 / 910; display: block;
+  border-radius: 22px; background: #0d1b33;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--home-ink) 8%, transparent), 0 14px 30px -14px rgba(0,0,0,.45);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gallery-shot:hover img { transform: translateY(-3px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--home-ink) 10%, transparent), 0 20px 36px -14px rgba(0,0,0,.5); }
+.gallery-controls { display: flex; justify-content: flex-end; gap: 10px; width: min(var(--wrap), calc(100% - 48px)); margin: 6px auto 0; }
+.gallery-btn {
+  width: 42px; height: 42px; border-radius: 999px; border: 1px solid var(--home-line);
+  background: transparent; color: var(--home-ink); font: 500 17px/1 var(--home-font); cursor: pointer;
+  transition: border-color .2s, color .2s, opacity .2s;
+}
+.gallery-btn:hover { border-color: var(--home-accent); color: var(--home-accent); }
+.gallery-btn:disabled { opacity: .35; cursor: default; border-color: var(--home-line); color: var(--home-ink); }
+
+.storm .storm-series-block { margin-top: 48px; padding-top: 36px; border-top: 1px solid var(--home-line); }
+.storm .storm-series-block .tagline { margin: 0 0 6px; }
+.storm .storm-series-block > p:not(.tagline) { color: var(--home-muted); margin: 0; }
+.storm .series-parts { margin-top: 22px !important; padding-top: 0 !important; border-top: 0; column-gap: 48px; }
+.storm .series-parts li { margin: 0; border-bottom: 1px solid var(--home-line); }
+body:not(.page-home) .storm .series-parts a { display: inline-block; padding: 11px 0; color: var(--home-ink); text-decoration: none; font-size: 16px; font-weight: 500; }
+body:not(.page-home) .storm .series-parts a:hover { color: var(--home-accent); }
+.storm .series-parts .n { width: 36px; color: var(--home-accent); font-weight: 600; }
+.storm .back { margin-top: 36px; }
+
+.lightbox { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; }
+.lightbox::backdrop { background: rgba(10,10,9,.88); backdrop-filter: blur(6px); }
+.lightbox-inner { position: fixed; inset: 0; display: grid; place-items: center; padding: 56px 72px; }
+.lightbox img { max-height: calc(100vh - 112px); max-width: 100%; width: auto; height: auto; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.lightbox button { position: fixed; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #f3f0e8; font: 500 18px/1 var(--home-font); cursor: pointer; }
+.lightbox button:hover { background: rgba(255,255,255,.18); }
+.lightbox .lb-close { top: 16px; right: 16px; }
+.lightbox .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-count { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(243,240,232,.7); font: 500 12px var(--home-font); letter-spacing: .14em; }
+
+@media (max-width: 640px) {
+  .storm .storm-head { gap: 18px; align-items: center; }
+  .storm .app-icon img { width: 84px; height: 84px; }
+  .gallery { margin-top: 32px; }
+  .gallery-track { --pad: 24px; gap: 12px; }
+  .gallery-shot img { height: 400px; border-radius: 18px; }
+  .gallery-controls { display: none; }
+  .storm .series-parts { columns: 1; }
+  .lightbox-inner { padding: 56px 12px 64px; }
+  .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 8px; transform: none; }
+  .lightbox .lb-count { bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .gallery-shot img { transition: none; } }
