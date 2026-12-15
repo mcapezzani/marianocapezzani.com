@@ -1,0 +1,76 @@
+/* Layout draft C: cards and grids.
+   A floating pill bar, every section as a soft card in a 1200px frame,
+   the app list as tiles, essays and albums as card grids. Same tokens,
+   tinted with ink so dark mode follows. */
+
+html body { --frame: 1200px; --gutter: clamp(16px, 3vw, 32px); --card: color-mix(in srgb, var(--home-ink) 3.5%, var(--home-paper)); --card-line: color-mix(in srgb, var(--home-ink) 9%, transparent); --r: 28px; }
+
+/* Floating pill bar */
+html body .site-header { background: transparent; border: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
+html body .header-inner { pointer-events: auto; max-width: var(--frame); min-height: 56px; padding: 6px 10px 6px 24px; border: 1px solid var(--card-line); border-radius: 999px; background: color-mix(in srgb, var(--home-paper) 80%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px -18px rgba(0,0,0,.35); }
+html body .logo { font-size: 16px; }
+html body .nav { gap: 4px; margin-left: auto; }
+html body .nav a { font-size: 14px; letter-spacing: 0; font-weight: 500; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--home-muted); }
+html body .nav a:hover { color: var(--home-ink); }
+html body .nav a[aria-current="page"] { background: var(--home-ink); color: var(--home-paper); }
+html body .header-social { margin-left: 12px; gap: 10px; padding-right: 10px; }
+html body .header-social img { width: 17px; height: 17px; }
+html body main [id] { scroll-margin-top: 88px; }
+
+/* Imagery: rounded panels inside the frame */
+html body .home-banner, html body .home-break img, html body .hero-media, html body img.divider, html body .hero-video {
+  display: block; width: min(var(--frame), calc(100% - 2 * var(--gutter))); margin: 20px auto 0; border-radius: var(--r);
+  height: clamp(200px, 26vw, 320px); aspect-ratio: auto; object-fit: cover;
+}
+html body .hero-video { position: relative; }
+
+/* Homepage */
+html body .home-wrap { width: min(var(--frame), calc(100% - 2 * var(--gutter))); }
+html body .home-hero { padding: 20px 0 0; }
+html body .home-hero > .home-wrap { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); padding: clamp(28px, 5vw, 64px); }
+html body.page-home h1 { font-size: clamp(42px, 5.4vw, 70px); line-height: 1.03; letter-spacing: -0.04em; }
+html body .home-columns { margin-top: 28px; max-width: none; }
+html body .home-section { padding: 20px 0 0; }
+html body .home-section > .home-wrap { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); padding: clamp(28px, 5vw, 56px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 20px; }
+html body .home-section > .home-wrap > * { grid-column: 1 / -1; }
+html body .home-section > .home-wrap > p, html body .home-sub { max-width: 680px; }
+html body .home-products { border-top: 0; padding-top: 4px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+html body .home-products a { align-items: center; text-align: center; padding: 20px 10px 16px; border-radius: 20px; background: var(--home-paper); border: 1px solid var(--card-line); height: 100%; transition: transform .2s, box-shadow .2s; }
+html body .home-products a:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0,0,0,.4); }
+html body .home-products img { width: 64px; height: 64px; }
+html body .home-section > .home-wrap > .home-essay { grid-column: span 3; }
+html body .home-essay { grid-template-columns: 1fr; gap: 18px; padding: 18px; margin-top: 20px; border: 1px solid var(--card-line); border-radius: 22px; background: var(--home-paper); align-content: start; }
+html body .home-essay img { border-radius: 14px; aspect-ratio: 16 / 9; object-fit: cover; }
+html body .home-section > .home-wrap > .home-album { grid-column: span 2; }
+html body .home-album { grid-template-columns: 1fr; gap: 18px; padding: 18px; margin-top: 20px; border: 1px solid var(--card-line); border-radius: 22px; background: var(--home-paper); align-content: start; }
+html body .home-section > .home-wrap > .home-album.home-album-solo { grid-column: 1 / -1; }
+html body .home-album .home-cd { max-width: 240px; }
+
+/* Inner pages: each section a card */
+html body:not(.page-home) .band { background: transparent; padding: 20px var(--gutter) 0; }
+html body:not(.page-home) .wrap { max-width: var(--frame); }
+html body:not(.page-home) .band > .wrap.prose:first-child { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); padding: clamp(24px, 4.5vw, 56px); }
+html body:not(.page-home) .storm > .wrap.prose:first-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
+html body:not(.page-home) .storm > .gallery { width: min(var(--frame), 100%); margin: 0 auto; padding: 0 0 8px; background: var(--card); border: 1px solid var(--card-line); border-top: 0; border-bottom: 0; }
+html body:not(.page-home) .storm > .gallery .gallery-track { --pad: clamp(24px, 4.5vw, 56px); }
+html body:not(.page-home) .storm > .gallery .gallery-controls { width: auto; margin: 6px clamp(24px, 4.5vw, 56px) 0; }
+html body:not(.page-home) .storm > .wrap.prose:last-child { background: var(--card); border: 1px solid var(--card-line); border-top: 0; border-radius: 0 0 var(--r) var(--r); padding: 8px clamp(24px, 4.5vw, 56px) clamp(24px, 4.5vw, 48px); }
+html body:not(.page-home) .prose > p, html body:not(.page-home) .prose > .timeline { max-width: 700px; }
+html body:not(.page-home) .home-products { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+html body .product-head { gap: 20px; margin-bottom: 14px; }
+html body .product-head img { width: 88px; height: 88px; border-radius: 22%; object-fit: cover; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); }
+
+/* Screenshot sets: scrolling rows inside the card */
+html body .shots { flex-wrap: nowrap; overflow-x: auto; gap: 14px; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { flex: none; width: auto; height: clamp(300px, 32vw, 420px); border-radius: 18px; scroll-snap-align: start; object-fit: cover; }
+html body .desk-shots img, html body .instructor-grid img { border-radius: 14px; }
+
+@media (max-width: 900px) {
+  html body .site-header { padding: 8px 10px 0; }
+  html body .header-inner { border-radius: 22px; padding: 6px 8px 6px 18px; }
+  html body .nav a[aria-current="page"] { background: none; color: var(--home-ink); }
+  html body .home-products, html body:not(.page-home) .home-products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  html body .home-section > .home-wrap > .home-essay, html body .home-section > .home-wrap > .home-album { grid-column: 1 / -1; }
+  html body .home-columns { grid-template-columns: 1fr; }
+  html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { width: auto; max-width: none; height: 340px; }
+}
