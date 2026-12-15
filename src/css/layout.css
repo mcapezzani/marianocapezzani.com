@@ -9,7 +9,7 @@ html body { --frame: 1200px; --gutter: clamp(16px, 3vw, 32px); --card: #f7f7f7; 
 /* Floating pill bar */
 html body .site-header { background: transparent; border: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
 html body .header-inner { pointer-events: auto; max-width: var(--frame); min-height: 56px; padding: 6px 10px 6px 24px; border: 1px solid var(--card-line); border-radius: 999px; background: color-mix(in srgb, var(--home-paper) 80%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 8px 30px -18px rgba(0,0,0,.35); }
-html body .logo { font-size: 16px; }
+html body .logo { font-size: 17px; font-weight: 700; letter-spacing: -0.035em; line-height: 1; margin-right: auto; align-self: center; }
 html body .nav { gap: 4px; margin-left: auto; }
 html body .nav a { font-size: 14px; letter-spacing: 0; font-weight: 500; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: var(--home-muted); }
 html body .nav a:hover { color: var(--home-ink); }
@@ -68,7 +68,7 @@ html body .desk-shots img, html body .instructor-grid img { border-radius: 14px;
 
 @media (max-width: 900px) {
   html body .site-header { padding: 8px 10px 0; }
-  html body .header-inner { border-radius: 22px; padding: 6px 8px 6px 18px; }
+  html body .header-inner { border-radius: 22px; padding: 6px 8px 6px 18px; justify-content: flex-start; }
   html body .nav a[aria-current="page"] { background: none; color: var(--home-ink); }
   html body .home-products, html body:not(.page-home) .home-products { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   html body .home-section > .home-wrap > .home-essay, html body .home-section > .home-wrap > .home-album { grid-column: 1 / -1; }
