@@ -23,10 +23,10 @@
 
 /* Palette tokens (homepage palette, used on every page) */
 body {
-  --home-paper: #f3f0e8;
-  --home-ink: #1c1b17;
-  --home-muted: #5c574e;
-  --home-line: #ddd6c8;
+  --home-paper: #ffffff;
+  --home-ink: #161616;
+  --home-muted: #5f6368;
+  --home-line: #e6e6e6;
   --home-accent: #0e5c56;
   --home-font: Inter, "Segoe UI", sans-serif;
   --home-wrap: 1080px;
@@ -42,7 +42,7 @@ body :focus-visible {
 }
 
 body ::selection {
-  background: #d5e6e1;
+  background: #d3e7e3;
   color: var(--home-ink);
 }
 
@@ -143,10 +143,10 @@ body .site-footer p {
 
 @media (prefers-color-scheme: dark) {
   body {
-    --home-paper: #131311;
-    --home-ink: #f3f0e8;
-    --home-muted: #c2bbb0;
-    --home-line: #2c2b27;
+    --home-paper: #111111;
+    --home-ink: #ededed;
+    --home-muted: #a8a8a8;
+    --home-line: #2a2a2a;
     --home-accent: #8ecfb8;
     color-scheme: dark;
   }
@@ -161,12 +161,12 @@ body .site-footer p {
   body:not(.page-home) {
     --muted: var(--home-muted);
     --accent: #7cc3d2;
-    --off: #181816;
-    --grey: #1c1c1a;
-    --teal: #15201f;
-    --beige: #211d17;
-    --pink: #221819;
-    --peach: #231b16;
+    --off: #111111;
+    --grey: #161616;
+    --teal: #161616;
+    --beige: #161616;
+    --pink: #161616;
+    --peach: #161616;
     --button: #3d5559;
   }
 
@@ -179,7 +179,7 @@ body .site-footer p {
   body:not(.page-home) .medium-mark,
   body:not(.page-home) .stream-row a,
   body:not(.page-home) .mini-row a {
-    background: #f4f1ea;
+    background: #f2f2f2;
   }
 
   body:not(.page-home) .logo-row img,
@@ -197,7 +197,7 @@ body .site-footer p {
   }
 
   body:not(.page-home) .then-now .mark:not(.app) {
-    background: rgba(244, 241, 234, 0.92);
+    background: rgba(242, 242, 242, 0.92);
   }
 
   body:not(.page-home) .contact-form input,
@@ -512,15 +512,15 @@ body:not(.page-home) .storm .series-parts a:hover { color: var(--home-accent); }
 .storm .back { margin-top: 36px; }
 
 .lightbox { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100vh; margin: 0; }
-.lightbox::backdrop { background: rgba(10,10,9,.88); backdrop-filter: blur(6px); }
+.lightbox::backdrop { background: rgba(8,8,8,.88); backdrop-filter: blur(6px); }
 .lightbox-inner { position: fixed; inset: 0; display: grid; place-items: center; padding: 56px 72px; }
 .lightbox img { max-height: calc(100vh - 112px); max-width: 100%; width: auto; height: auto; border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
-.lightbox button { position: fixed; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #f3f0e8; font: 500 18px/1 var(--home-font); cursor: pointer; }
+.lightbox button { position: fixed; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #ededed; font: 500 18px/1 var(--home-font); cursor: pointer; }
 .lightbox button:hover { background: rgba(255,255,255,.18); }
 .lightbox .lb-close { top: 16px; right: 16px; }
 .lightbox .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lightbox .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
-.lightbox .lb-count { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(243,240,232,.7); font: 500 12px var(--home-font); letter-spacing: .14em; }
+.lightbox .lb-count { position: fixed; bottom: 18px; left: 0; right: 0; text-align: center; color: rgba(237,237,237,.7); font: 500 12px var(--home-font); letter-spacing: .14em; }
 
 @media (max-width: 640px) {
   .storm .storm-head { gap: 18px; align-items: center; }

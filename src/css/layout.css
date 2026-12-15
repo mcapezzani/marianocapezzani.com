@@ -1,9 +1,10 @@
-/* Layout draft C: cards and grids.
+/* Layout: cards and grids.
    A floating pill bar, every section as a soft card in a 1200px frame,
-   the app list as tiles, essays and albums as card grids. Same tokens,
-   tinted with ink so dark mode follows. */
+   the app list as tiles, essays and albums as card grids. On the white
+   paper, cards get a #f7f7f7 tint, a 1px line and a very soft shadow so
+   they keep their edges; dark mode uses neutral greys. */
 
-html body { --frame: 1200px; --gutter: clamp(16px, 3vw, 32px); --card: color-mix(in srgb, var(--home-ink) 3.5%, var(--home-paper)); --card-line: color-mix(in srgb, var(--home-ink) 9%, transparent); --r: 28px; }
+html body { --frame: 1200px; --gutter: clamp(16px, 3vw, 32px); --card: #f7f7f7; --card-line: #e6e6e6; --card-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -18px rgba(0,0,0,.14); --tile-shadow: 0 1px 2px rgba(0,0,0,.05); --r: 28px; }
 
 /* Floating pill bar */
 html body .site-header { background: transparent; border: 0; padding: 12px var(--gutter) 0; pointer-events: none; }
@@ -49,7 +50,7 @@ html body .home-album .home-cd { max-width: 240px; }
 /* Inner pages: each section a card */
 html body:not(.page-home) .band { background: transparent; padding: 20px var(--gutter) 0; }
 html body:not(.page-home) .wrap { max-width: var(--frame); }
-html body:not(.page-home) .band > .wrap.prose:first-child { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); padding: clamp(24px, 4.5vw, 56px); }
+html body:not(.page-home) .band > .wrap:first-child { background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); padding: clamp(24px, 4.5vw, 56px); }
 html body:not(.page-home) .storm > .wrap.prose:first-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
 html body:not(.page-home) .storm > .gallery { width: min(var(--frame), 100%); margin: 0 auto; padding: 0 0 8px; background: var(--card); border: 1px solid var(--card-line); border-top: 0; border-bottom: 0; }
 html body:not(.page-home) .storm > .gallery .gallery-track { --pad: clamp(24px, 4.5vw, 56px); }
@@ -74,3 +75,24 @@ html body .desk-shots img, html body .instructor-grid img { border-radius: 14px;
   html body .home-columns { grid-template-columns: 1fr; }
   html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { width: auto; max-width: none; height: 340px; }
 }
+
+/* Card definition on white, and neutral dark cards */
+html body .home-hero > .home-wrap,
+html body .home-section > .home-wrap,
+html body:not(.page-home) .band > .wrap:first-child { box-shadow: var(--card-shadow); }
+html body:not(.page-home) .storm > .wrap.prose:first-child { box-shadow: none; }
+html body .home-products a, html body .home-essay, html body .home-album { box-shadow: var(--tile-shadow); background: #ffffff; }
+html body .home-banner, html body .home-break img, html body .hero-media, html body img.divider, html body .hero-video { box-shadow: var(--card-shadow); }
+@media (prefers-color-scheme: dark) {
+  html body { --card: #181818; --card-line: #2a2a2a; --card-shadow: none; --tile-shadow: none; }
+  html body .home-products a, html body .home-essay, html body .home-album { background: #111111; }
+  html body .header-inner { box-shadow: 0 8px 30px -18px rgba(0,0,0,.8); }
+}
+
+/* Blog: intro as plain centred text, each post as its own card */
+html body.page-blog .band > .wrap.prose.center,
+html body.page-blog .band > .wrap.prose.center:first-child { background: none; border: 0; box-shadow: none; padding: 36px 0 28px; }
+html body:not(.page-home) .prose.center > p { margin-left: auto; margin-right: auto; }
+html body.page-blog .post { max-width: 860px; margin: 0 auto 20px; padding: clamp(22px, 4vw, 44px); background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); box-shadow: var(--card-shadow); }
+html body.page-blog .post .series-card { background: var(--home-paper); }
+html body.page-blog .post img:not(.medium-mark):not(.series-icon img) { border-radius: 14px; }
