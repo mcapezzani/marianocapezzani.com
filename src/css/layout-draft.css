@@ -1,0 +1,78 @@
+/* Layout draft B: editorial rail.
+   A two-column grid on every page: a left rail carries section titles,
+   years, icons and labels; content sits in a single column on the right.
+   Same paper everywhere, hairline rules between sections, imagery as
+   contained plates. */
+
+html body { --frame: 1120px; --rail: 220px; --gap: 64px; --gutter: clamp(20px, 4vw, 40px); }
+
+/* Header: thin rule, small caps-style nav, accent for the current page */
+html body .site-header { background: var(--home-paper); border-bottom: 1px solid var(--home-ink); }
+html body .header-inner { max-width: var(--frame); min-height: 60px; padding: 8px var(--gutter); }
+html body .logo { font-size: 18px; letter-spacing: -0.02em; width: var(--rail); flex: none; }
+html body .nav { gap: 28px; }
+html body .nav a { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--home-muted); text-decoration: none; }
+html body .nav a:hover, html body .nav a[aria-current="page"] { color: var(--home-accent); }
+html body .header-social img { width: 18px; height: 18px; }
+html body main [id] { scroll-margin-top: 76px; }
+
+/* Plates instead of full-bleed photos */
+html body .home-break img, html body img.divider, html body .hero-video {
+  display: block; width: min(var(--frame), calc(100% - 2 * var(--gutter))); margin: 72px auto 0;
+  height: clamp(160px, 18vw, 240px); aspect-ratio: auto; object-fit: cover; border-radius: 0;
+}
+html body .hero-video { position: relative; }
+html body .home-banner, html body .hero-media { height: clamp(220px, 26vw, 360px); aspect-ratio: auto; object-fit: cover; }
+
+/* Homepage grid */
+html body .home-wrap { width: min(var(--frame), calc(100% - 2 * var(--gutter))); display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--gap); row-gap: 0; }
+html body .home-wrap > * { grid-column: 2; }
+html body .home-hero { padding: 72px 0 0; }
+html body .home-hero .home-disciplines { grid-column: 1; grid-row: 1; padding-top: 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+html body.page-home h1 { grid-column: 2; font-size: clamp(44px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -0.04em; }
+html body .home-columns { margin-top: 28px; }
+html body .home-section { padding: 72px 0 0; }
+html body .home-section > .home-wrap { border-top: 1px solid var(--home-line); padding-top: 28px; }
+html body .home-section > .home-wrap > h2:not(.home-disco-heading) { grid-column: 1; grid-row: 1; font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; margin: 0; }
+html body .home-section .chapter-words { grid-column: 1; grid-row: 2 / span 40; align-self: start; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: .14em; color: var(--home-muted); }
+html body .home-disco-heading { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--home-line); font-size: 22px; }
+html body .home-products { border-top: 0; padding-top: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html body .home-essay, html body .home-album { grid-template-columns: 180px 1fr; gap: 32px; }
+html body .home-essay:first-of-type, html body .home-album:first-of-type { border-top: 0; }
+
+/* Inner pages: the same rail */
+html body:not(.page-home) .band { background: transparent; padding: 72px var(--gutter) 0; }
+html body:not(.page-home) .wrap { max-width: var(--frame); }
+html body:not(.page-home) .band > .wrap.prose { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--gap); row-gap: 0; border-top: 1px solid var(--home-line); padding-top: 28px; }
+html body:not(.page-home) .band > .wrap.prose + .wrap.prose { border-top: 0; }
+html body:not(.page-home) .band > .wrap.prose > * { grid-column: 2; min-width: 0; }
+html body:not(.page-home) .prose > p, html body:not(.page-home) .prose > .timeline { max-width: 680px; }
+html body:not(.page-home) .band > .wrap.prose > .product-head,
+html body:not(.page-home) .band > .wrap.prose > .storm-head,
+html body:not(.page-home) .band > .wrap.prose > h2:first-child { grid-column: 1; grid-row: 1 / span 60; align-self: start; position: sticky; top: 88px; }
+html body:not(.page-home) .band > .wrap.prose > h2.timeline-title { grid-column: 1; font-size: 22px; margin-top: 28px; }
+html body .product-head, html body .storm .storm-head { flex-direction: column; align-items: flex-start; gap: 14px; margin: 0; }
+html body .product-head img, html body .storm .app-icon img { width: 64px; height: 64px; border-radius: 22%; object-fit: cover; }
+html body .storm .app-icon { border-radius: 22%; }
+html body:not(.page-home) .product-head h2, html body:not(.page-home) .storm-title h2, html body:not(.page-home) .band > .wrap.prose > h2:first-child { font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; }
+html body:not(.page-home) .product-head h2 .year, html body:not(.page-home) .band > .wrap.prose > h2 .year { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .12em; color: var(--home-muted); vertical-align: 0; }
+html body .storm .storm-title .tagline { font-size: 15px; margin-top: 8px; }
+html body:not(.page-home) .product .tagline { margin-top: 0; }
+
+/* Screenshots: an even grid */
+html body .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+html body .shots img, html body .shots video, html body .shots.shots-lg img, html body .shots.shots-lg video { width: 100%; height: auto; border-radius: 12px; }
+html body .storm .gallery-track { --pad: max(24px, calc((100vw - var(--frame)) / 2 + var(--rail) + var(--gap))); }
+html body .storm .gallery-controls { width: min(var(--frame), calc(100% - 48px)); }
+html body .desk-shots img, html body .instructor-grid img { border-radius: 6px; }
+
+@media (max-width: 900px) {
+  html body .logo { width: auto; }
+  html body .home-wrap, html body:not(.page-home) .band > .wrap.prose { display: block; }
+  html body .home-section .chapter-words { flex-direction: row; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 8px; }
+  html body .home-section > .home-wrap > h2:not(.home-disco-heading) { font-size: 28px; margin-bottom: 12px; }
+  html body:not(.page-home) .band > .wrap.prose > .product-head, html body:not(.page-home) .band > .wrap.prose > .storm-head, html body:not(.page-home) .band > .wrap.prose > h2:first-child { position: static; margin-bottom: 18px; }
+  html body .storm .gallery-track { --pad: 24px; }
+  html body .home-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body .home-essay, html body .home-album { grid-template-columns: 1fr; }
+}
