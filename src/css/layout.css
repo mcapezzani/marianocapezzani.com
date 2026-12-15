@@ -96,3 +96,20 @@ html body:not(.page-home) .prose.center > p { margin-left: auto; margin-right: a
 html body.page-blog .post { max-width: 860px; margin: 0 auto 20px; padding: clamp(22px, 4vw, 44px); background: var(--card); border: 1px solid var(--card-line); border-radius: var(--r); box-shadow: var(--card-shadow); }
 html body.page-blog .post .series-card { background: var(--home-paper); }
 html body.page-blog .post img:not(.medium-mark):not(.series-icon img) { border-radius: 14px; }
+
+/* Mobile menu. The floating bar's backdrop-filter used to sit on
+   .header-inner, which makes it the containing block for the fixed
+   .nav overlay and squeezed the open menu into the bar. The blur now
+   lives on a pseudo-element, so the overlay covers the viewport. */
+@media (max-width: 860px) {
+  html body .header-inner { position: relative; isolation: isolate; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  html body .header-inner::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--home-paper) 80%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
+  html body .nav { margin: 0; gap: 6px; padding: 96px 24px 150px; background: var(--home-paper); z-index: 30; overflow-y: auto; }
+  html body .nav a { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; padding: 10px 28px; color: var(--home-ink); }
+  html body .nav a[aria-current="page"] { background: none; color: var(--home-accent); }
+  html body .menu-toggle[aria-expanded="true"] { position: fixed; top: 20px; right: 18px; z-index: 40; }
+  html body .header-inner:has(.nav.is-open) .header-social { display: flex; position: fixed; left: 0; right: 0; bottom: 56px; z-index: 35; justify-content: center; gap: 26px; margin: 0; padding: 0; }
+  html body .header-inner:has(.nav.is-open) .header-social a { padding: 6px; line-height: 0; }
+  html body .header-inner:has(.nav.is-open) .header-social img { width: 26px; height: 26px; }
+  html:has(.nav.is-open) { overflow: hidden; }
+}
