@@ -75,3 +75,66 @@
     }
   });
 })();
+
+/* Screenshot galleries: arrow buttons scroll the row; clicking a shot
+   opens it in a native <dialog> lightbox (arrow keys, Esc to close). */
+(function () {
+  document.querySelectorAll("[data-gallery]").forEach(function (gallery) {
+    var track = gallery.querySelector(".gallery-track");
+    var shots = Array.prototype.slice.call(gallery.querySelectorAll(".gallery-shot img"));
+    var prev = gallery.querySelector('.gallery-btn[data-dir="-1"]');
+    var next = gallery.querySelector('.gallery-btn[data-dir="1"]');
+
+    function update() {
+      if (!prev || !next) return;
+      prev.disabled = track.scrollLeft < 4;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    }
+    gallery.querySelectorAll(".gallery-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        track.scrollBy({ left: Number(btn.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" });
+      });
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    if (typeof HTMLDialogElement !== "function") return;
+    var dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-label", "Screenshot");
+    dialog.innerHTML =
+      '<div class="lightbox-inner"><img alt=""></div>' +
+      '<button type="button" class="lb-close" aria-label="Close">&times;</button>' +
+      '<button type="button" class="lb-prev" aria-label="Previous">&larr;</button>' +
+      '<button type="button" class="lb-next" aria-label="Next">&rarr;</button>' +
+      '<p class="lb-count"></p>';
+    document.body.appendChild(dialog);
+    var big = dialog.querySelector("img");
+    var count = dialog.querySelector(".lb-count");
+    var index = 0;
+
+    function show(i) {
+      index = (i + shots.length) % shots.length;
+      big.src = shots[index].currentSrc || shots[index].src;
+      big.alt = shots[index].alt;
+      count.textContent = index + 1 + " / " + shots.length;
+    }
+    shots.forEach(function (img, i) {
+      img.parentNode.addEventListener("click", function () {
+        show(i);
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector(".lb-close").addEventListener("click", function () { dialog.close(); });
+    dialog.querySelector(".lb-prev").addEventListener("click", function () { show(index - 1); });
+    dialog.querySelector(".lb-next").addEventListener("click", function () { show(index + 1); });
+    dialog.addEventListener("click", function (e) {
+      if (e.target === dialog || e.target.classList.contains("lightbox-inner")) dialog.close();
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+  });
+})();
